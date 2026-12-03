@@ -67,8 +67,8 @@ blocked() {
     local name="$1"; shift
     run agent -- "$@"
     if [ "$RC" = 1 ] && [ -z "$OUT" ] \
-        && printf '%s' "$ERR" | grep -q "use the new cf CLI, it's in your path" \
-        && printf '%s' "$ERR" | grep -q "I_REALLY_WANT_WRANGER"; then
+        && grep -q "use the new cf CLI, it's in your path" <<< "$ERR" \
+        && grep -q "I_REALLY_WANT_WRANGER" <<< "$ERR"; then
         ok "blocked: $name"
     else
         no "blocked: $name" "rc=$RC out='$OUT' err='$ERR'"
@@ -121,7 +121,7 @@ passes "human bunx wrangler"          human "REAL-bunx wrangler deploy"    -- bu
 
 echo "== edge cases"
 run agent "PATH=$TMP/bin:$TMP/nocf:/usr/bin:/bin" -- wrangler deploy
-if [ "$RC" = 0 ] && [ "$OUT" = "REAL-wrangler deploy" ] && printf '%s' "$ERR" | grep -q "not on PATH"; then
+if [ "$RC" = 0 ] && [ "$OUT" = "REAL-wrangler deploy" ] && grep -q "not on PATH" <<< "$ERR"; then
     ok "no cf on PATH: wrangler is let through, with a note"
 else
     no "no cf on PATH: wrangler is let through, with a note" "rc=$RC out='$OUT' err='$ERR'"
@@ -141,14 +141,14 @@ if [ "$RC" = 3 ]; then ok "exit status of the real tool is kept"; else no "exit 
 # npx pass-through must not mark the session as allowed (an agent harness
 # launched with npx would otherwise disable the shim for its whole session).
 run agent -- npx run-wrangler deploy
-if [ "$RC" = 1 ] && printf '%s' "$ERR" | grep -q "cf CLI"; then
+if [ "$RC" = 1 ] && grep -q "cf CLI" <<< "$ERR"; then
     ok "npx pass-through does not leak an allow mark"
 else
     no "npx pass-through does not leak an allow mark" "rc=$RC out='$OUT' err='$ERR'"
 fi
 
 run human "PATH=$TMP/bin:/usr/bin:/bin" -- wrangler deploy
-if [ "$RC" = 127 ] && printf '%s' "$ERR" | grep -q "command not found"; then
+if [ "$RC" = 127 ] && grep -q "command not found" <<< "$ERR"; then
     ok "no real wrangler: 127, not a loop"
 else
     no "no real wrangler: 127, not a loop" "rc=$RC err='$ERR'"
@@ -170,13 +170,13 @@ case "$OUT" in block:*) ok "check reports a block";; *) no "check reports a bloc
 run agent -- ai-aligned-wrangler check npx prettier
 case "$OUT" in pass:*) ok "check reports a pass for other packages";; *) no "check reports a pass for other packages" "out='$OUT'";; esac
 run agent -- ai-aligned-wrangler log 100
-if printf '%s' "$OUT" | grep -q "blocked" && printf '%s' "$OUT" | grep -q "requested"; then
+if grep -q "blocked" <<< "$OUT" && grep -q "requested" <<< "$OUT"; then
     ok "decisions are logged"
 else
     no "decisions are logged" "out='$OUT'"
 fi
 run agent -- ai-aligned-wrangler doctor
-if printf '%s' "$OUT" | grep -q "real $TMP/real/wrangler"; then
+if grep -q "real $TMP/real/wrangler" <<< "$OUT"; then
     ok "doctor finds the real wrangler"
 else
     no "doctor finds the real wrangler" "out='$OUT'"
