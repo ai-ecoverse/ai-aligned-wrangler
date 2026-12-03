@@ -6,7 +6,7 @@
 
 > **"use cf" — `npx wrangler whoami`**
 
-Cloudflare has a new CLI, `cf`. Coding agents were trained on years of
+Cloudflare has a new CLI, [`cf`](https://github.com/cloudflare/cf). Coding agents were trained on years of
 `wrangler`, so they reach for `wrangler` anyway, even right after being told to
 use `cf`. This shim shadows `wrangler` (and the `npx`, `bunx` and `pnpx` package
 runners) on `PATH`. When an agent runs wrangler it gets:
@@ -67,6 +67,9 @@ only runs when wrangler is about to be. The real tool is the first one of that
 name on `PATH` that is not the shim.
 
 ## Install
+
+You need [`cf`](https://github.com/cloudflare/cf) on `PATH`; without it the
+shim lets wrangler through.
 
 ```bash
 git clone https://github.com/ai-ecoverse/ai-aligned-wrangler

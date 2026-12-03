@@ -91,7 +91,7 @@ fi
 if ! command -v cf >/dev/null 2>&1; then
     say ""
     warn "cf is not on PATH. Until it is, agents get wrangler as before."
-    say "  Install the Cloudflare CLI: https://developers.cloudflare.com/"
+    say "  Install the Cloudflare CLI: https://github.com/cloudflare/cf"
 fi
 
 say ""
