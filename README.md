@@ -133,10 +133,14 @@ binaries on a throwaway `PATH`.
 
 Part of the **[AI Ecoverse](https://github.com/ai-ecoverse/.github)**:
 
+- **[ai-aligned-git](https://github.com/ai-ecoverse/ai-aligned-git)** - Git wrapper: no `git add .` for agents, and their commits are attributed
+- **[ai-aligned-gh](https://github.com/ai-ecoverse/ai-aligned-gh)** - GitHub CLI wrapper: agent actions show up as as-a-bot[bot] on your behalf
+- **[ai-aligned-zsh](https://github.com/ai-ecoverse/ai-aligned-zsh)** - a zsh that parses bash the way agents expect
+- **[ai-aligned-pkill](https://github.com/ai-ecoverse/ai-aligned-pkill)** - GNU-semantics pkill and pgrep for agents on macOS
+- **[ai-aligned-xcode](https://github.com/ai-ecoverse/ai-aligned-xcode)** - Xcode toolchain shim: one simulator per agent, budgeted builds
+- **[ai-aligned-chrome](https://github.com/ai-ecoverse/ai-aligned-chrome)** - keeps test browsers out of the macOS login keychain
+- **[ai-aligned-bq](https://github.com/ai-ecoverse/ai-aligned-bq)** - BigQuery cost guardrails: mandatory dry run, per-query cap, daily budget
 - **[am-i-ai](https://github.com/ai-ecoverse/am-i-ai)** - AI coding agent detection (bundled here)
-- **[ai-aligned-git](https://github.com/ai-ecoverse/ai-aligned-git)** - Git wrapper for safe AI commits
-- **[ai-aligned-gh](https://github.com/ai-ecoverse/ai-aligned-gh)** - GitHub CLI wrapper for AI attribution
-- **[ai-aligned-pkill](https://github.com/ai-ecoverse/ai-aligned-pkill)** - GNU-semantics pkill/pgrep for agents on macOS
 
 ## License
 
