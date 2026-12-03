@@ -1,0 +1,32 @@
+name: Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        # macOS for /bin/bash 3.2 and BSD userland, Linux for GNU.
+        os: [ ubuntu-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Run tests
+      run: ./test.sh
+
+    - name: Run installation
+      run: INSTALL_DIR="$RUNNER_TEMP/bin" ./install.sh
+
+    - name: Verify humans are not intercepted
+      run: |
+        mkdir -p "$RUNNER_TEMP/real"
+        printf '#!/bin/sh\necho real-wrangler "$@"\n' > "$RUNNER_TEMP/real/wrangler"
+        chmod +x "$RUNNER_TEMP/real/wrangler"
+        out=$(env -u CLAUDECODE AMI_PASSTHROUGH=true \
+          PATH="$RUNNER_TEMP/bin:$RUNNER_TEMP/real:$PATH" wrangler deploy)
+        test "$out" = "real-wrangler deploy"
