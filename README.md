@@ -1,8 +1,8 @@
 # ai-aligned-wrangler
 
-![A robot cowboy at a fork in the road points the other way, under a gate with the name ai-aligned-wrangler](https://raw.githubusercontent.com/ai-ecoverse/ai-aligned-wrangler/main/docs/hero.webp)
-
 [![100% Vibe_Coded](https://img.shields.io/badge/100%25-Vibe_Coded-ff69b4?style=for-the-badge&logo=robot&logoColor=white)](https://github.com/ai-ecoverse/vibe-coded-badge-action)
+
+![A robot cowboy at a fork in the road points the other way, under a gate with the name ai-aligned-wrangler](https://raw.githubusercontent.com/ai-ecoverse/ai-aligned-wrangler/main/docs/hero.webp)
 
 [![Part of AI Ecoverse](https://img.shields.io/badge/AI-Ecoverse-blue?style=for-the-badge)](https://github.com/ai-ecoverse/.github)
 
